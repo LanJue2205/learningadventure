@@ -202,7 +202,7 @@ return (
           onClick={() => setIsPopupOpen(true)}
           disabled={isSending}
         >
-          {isSending ? "Regenerating..." : "You can tell me anything!"}
+          {isSending ? "Thinking..." : "Get new task"}
         </button>
       )}
     {isPopupOpen && (

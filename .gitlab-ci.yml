@@ -1,0 +1,30 @@
+stages:
+  - frontend
+  - backend
+
+# 1. FRONTEND JOB
+build_frontend:
+  stage: frontend
+  image: node:20-slim
+  script:
+    # Walk into the frontend directory first!
+    - cd src/frontend
+    - npm install
+    - npm run build
+  artifacts:
+    name: "frontend-assets"
+    expire_in: 1 week
+    paths:
+      # Update the path to grab the dist folder from the correct location
+      - src/frontend/dist/
+
+# 2. BACKEND JOB
+build_backend:
+  stage: backend
+  image: ghcr.io/astral-sh/uv:python3.11-bookworm-slim
+  script:
+    - cd src/backend
+    # uv sync will now safely create a .venv folder here
+    - uv sync --frozen
+    # We use 'uv run' here so it automatically uses the .venv we just created!
+    - uv run python -m compileall .

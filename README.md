@@ -8,7 +8,7 @@ API_PREFIX=/api
 DEBUG=True
 ALLOWED_ORIGINS=http://localhost:3000,http://localhost:5173
 MODEL = []
-OPENAI_API_KEY= []
+OPENAI_API_KEY= [] 
 OPENAI_API_BASE= []
 ```
 # Inside backend
