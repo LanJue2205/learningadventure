@@ -21,7 +21,7 @@ build_frontend:
 # 2. BACKEND JOB
 build_backend:
   stage: backend
-  image: ghcr.io/astral-sh/uv:python3.11-bookworm-slim
+  image: ghcr.io/astral-sh/uv:python3.13-bookworm-slim
   script:
     - cd src/backend
     # uv sync will now safely create a .venv folder here
