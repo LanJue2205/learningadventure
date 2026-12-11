@@ -5,8 +5,10 @@ from pydantic import field_validator
 class Settings(BaseSettings):
     API_PREFIX: str = "/api"
     DEBUG: bool = False
-
-    DATABASE_URL: str 
+    DB_SERVER: str
+    DB_NAME: str
+    DB_USER: str
+    DB_PASSWORD: str
 
     ALLOWED_ORIGINS: str = ""
 

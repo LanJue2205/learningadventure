@@ -20,12 +20,12 @@ class ActiveGoalsInProfile(Base):
         UniqueConstraint('profile_id', 'user_id'),
     )
     profile_id = Column(
-        String, 
+        String(12), 
         ForeignKey("profile.id"),
         nullable= False
     )
     active_story_id = Column(
-        String, 
+        String(255), 
         ForeignKey("stories.id"),
         nullable=False
     )
@@ -59,7 +59,10 @@ class Goal(Base):
     priority = Column(Integer, default=0)
     predefinedgoal_id = Column(Integer, ForeignKey("predefined_goals.id"), nullable=True)
     is_focused = Column(Boolean, default=False, nullable=False)
+
+    # This profile is the goal profile for each course, not user profile.
     active_profile_id = Column(Integer, ForeignKey("activegoalsprofile.id"))
+
     active_profile = relationship(
             "ActiveGoalsInProfile",
             back_populates="goals"
@@ -79,7 +82,7 @@ class Action(Base):
     skill = Column(String)
     created_at =  Column(DateTime(timezone=True), server_default=func.now())
     story_page_id = Column(Integer, ForeignKey("story_pages.id", ondelete="CASCADE"), index=True)
-    story_id = Column(String, ForeignKey("stories.id", ondelete="CASCADE"), index=True,nullable=False)
+    story_id = Column(String(255), ForeignKey("stories.id", ondelete="CASCADE"), index=True,nullable=False)
 
     story = relationship(
         "Story",

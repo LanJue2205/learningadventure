@@ -20,7 +20,7 @@ class StoryTextHistory(Base):
     __table_args__ = (
         UniqueConstraint("story_id", "position_in_story","version"),
     )
-    story_id = Column(String, ForeignKey("stories.id"),nullable=False, primary_key= True)
+    story_id = Column(String(255), ForeignKey("stories.id"),nullable=False, primary_key= True)
     position_in_story = Column(Integer,default =1 , nullable=False,  primary_key= True)
     version =  Column(Integer, default = 1,nullable=False, primary_key= True)
     choice_text = Column(String, nullable=False)  
@@ -30,14 +30,14 @@ class StoryTextHistory(Base):
 class Story(Base):
     __tablename__ = "stories"
 
-    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    id = Column(String(255), primary_key=True, default=lambda: str(uuid.uuid4()))
     title = Column (String,default="New Story")
     background = Column(String, default="")
     background_ver = Column(Integer,default = 1)
     background_version_count = Column(Integer,default = 1)
     user_id = Column(Integer, ForeignKey("users.id"),nullable=False)
     created_at =  Column(DateTime(timezone=True), server_default=func.now())
-    profile_id = Column(String, ForeignKey("profile.id"),nullable=False)
+    profile_id = Column(String(12), ForeignKey("profile.id"),nullable=False)
     page_count = Column(Integer, default=-1)  
     answers_snapshot = Column(JSON, nullable=False, default=list)
     active_goal_profile = relationship(
@@ -78,7 +78,7 @@ class StoryPage(Base):
     page_number = Column(Integer, nullable = False)
     page_ver = Column(Integer,default = 1)
     page_version_count = Column(Integer,default = 1)
-    story_id = Column(String, ForeignKey("stories.id"), nullable=False)
+    story_id = Column(String(255), ForeignKey("stories.id"), nullable=False)
     choice_text = Column(String, nullable=False)  
     content = Column (String)
     story = relationship(

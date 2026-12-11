@@ -22,7 +22,7 @@ class PredefinedGoal(Base):
     category = Column(String, nullable=False, default="")
     skill = Column(String, nullable=False, default="")
     level = Column(String, nullable=False, default="")
-    profile_id = Column(String, ForeignKey("profile.id", ondelete="CASCADE"), nullable=False)
+    profile_id = Column(String(12), ForeignKey("profile.id", ondelete="CASCADE"), nullable=False)
     position_in_profile = Column(Integer, nullable=False)  # Position of the goal in the profile's predefined goals list
     profile = relationship(
         "Profile",
@@ -35,7 +35,7 @@ class PredefinedGoal(Base):
 class ProfilePrompt(Base):
     __tablename__ = "ProfilePrompt"
     id = Column(Integer, primary_key=True)
-    profile_id = Column(String, ForeignKey("profile.id"))
+    profile_id = Column(String(12), ForeignKey("profile.id"))
     quest_prompt = Column(String, nullable=False, default="")
     page_prompt = Column(String, nullable=False, default="")
     goal_prompt = Column(String, nullable=False, default="")
@@ -48,7 +48,7 @@ class ProfilePrompt(Base):
 class BackgroundQuestion(Base):
     __tablename__ = "BackgroundQuestion"
     id = Column(Integer, primary_key=True)
-    profile_id = Column(String, ForeignKey("profile.id"))
+    profile_id = Column(String(12), ForeignKey("profile.id"))
     question_text = Column(String, nullable=False, default="")
     position = Column(Integer, nullable=False, index=True, default=MAX_QUESTION_NUM)  # New field to track the order of questions
     profile = relationship(
@@ -61,7 +61,7 @@ class Profile(Base):
     # please notice that profile session id is shorter than chat/story session id
     # frontend will request a profile using profile token
 #server use id to return response
-    id = Column(String, primary_key=True, default=lambda: str(generate(size=12) ))
+    id = Column(String(12), primary_key=True, default=lambda: str(generate(size=12) ))
     
     updated_at = Column(DateTime(timezone=True), server_default=func.now())
 #client use session id to request response

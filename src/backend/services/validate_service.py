@@ -3,14 +3,14 @@ from models.profile import Profile
 from models.story import Story, StoryPage
 from models.goal_action import Action, Goal
 import uuid
-from models.job import Job
+#from models.job import Job
 MODEL_REGISTRY = {
     "profile": Profile,
     "story": Story,
     "story_pages": StoryPage,
     "user": User,
     "goal": Goal,
-    "job": Job,
+#    "job": Job,
     "user_session": UserSession,
     "action": Action
 }
