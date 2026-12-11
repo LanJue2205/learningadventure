@@ -1,5 +1,7 @@
 # Learning Adventure
 AI-based assistants to generate personalized exercises, provide feedback on solutions, and adapt to individual learning preferences. 
+# Download and install Microsoft ODBC Driver 18 for SQL Server
+
 # An openAI-api-key is required, you can get your own at platform.openai.com
 # Create a .env file in the backend folder and replace all three [] with your actual keys
 ```
