@@ -28,21 +28,23 @@ def initAdmin()->User:
             db.commit()
             db.refresh(admin)
         except: 
-            raise PermissionDeniedError(" There must be a duplication in admin creation")
+            PermissionDeniedError(" There must be a duplication in admin creation")   
     return admin
 def initProgrammingProfile()->Profile:
     db = SessionLocal()
     werkstatt = db.query(Profile).filter(
-        Profile.id == "code_bar").first()
+        Profile.id == "code_bar_programmierwerkstatt").first()
     if not werkstatt:
         try:
             werkstatt = Profile(
-                id = "code_bar",
+                id = "code_bar_programmierwerkstatt",
                 user_id= 9999999,
-                profile_name = "code_bar"
+                profile_name = "Code_bar_programmierwerkstatt"
                 )
             prompt = ProfilePrompt()
             werkstatt.predefined_background ="""
+
+
 ## Choose a Difficulty Level
 
 ### 1. Beginner
@@ -269,6 +271,5 @@ Create a calculator that:
             db.refresh(werkstatt)
 
         except: 
-            db.rollback()
-            raise
+            PermissionDeniedError(" There must be a duplication in admin creation")   
     return werkstatt
