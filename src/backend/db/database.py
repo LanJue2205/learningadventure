@@ -1,35 +1,30 @@
-from sqlalchemy import create_engine
-from sqlalchemy.engine import URL
-from sqlalchemy.orm import declarative_base, sessionmaker
+from sqlalchemy import create_engine, event
+from sqlalchemy.engine import Engine
+from sqlalchemy.orm import sessionmaker
+from sqlalchemy.ext.declarative import declarative_base
 
 from core.config import settings
-
-database_url = URL.create(
-    "mssql+pyodbc",
-    username=settings.DB_USER,
-    password=settings.DB_PASSWORD,
-    host=settings.DB_SERVER,
-    database=settings.DB_NAME,
-    query={
-        "driver": "ODBC Driver 18 for SQL Server",
-        "Encrypt": "yes",
-        "TrustServerCertificate": "no",
-    },
+engine = create_engine(
+    settings.DATABASE_URL
 )
 
-engine = create_engine(database_url, pool_pre_ping=True)
+@event.listens_for(Engine, "connect")
+def enable_sqlite_foreign_keys(dbapi_connection, connection_record):
+    cursor = dbapi_connection.cursor()
+    cursor.execute("PRAGMA foreign_keys=ON")
+    cursor.close()
 
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+SessionLocal = sessionmaker(autocommit=False, autoflush =False, bind=engine)
+
 Base = declarative_base()
-
 
 def get_db():
     db = SessionLocal()
-    try:
+    try: 
         yield db
-    finally:
+    finally: 
         db.close()
-
 
 def create_table():
     Base.metadata.create_all(bind=engine)
+
