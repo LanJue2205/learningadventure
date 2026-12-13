@@ -7,41 +7,24 @@ class AppError(Exception):
 
 
 class PermissionDeniedError(AppError):
-    def __init__(self, message: str = "Permission Denied"):
-        super().__init__(message)
-        self.message = message
+    pass
+
+
 class ValidationError(AppError):
-    def __init__(self, message: str = "Validation Error"):
-        super().__init__(message)
-        self.message = message
+    pass
 
 
 class DatabaseError(AppError):
-    def __init__(self, message: str = "Database Error"):
-        super().__init__(message)
-        self.message = message
+    pass
 
 
 class ObjectNotFoundError(AppError):
-    def __init__(self, message: str = "Object Not Found"):
-        super().__init__(message)
-        self.message = message
-
+    pass
 class SessionExpiredError(AppError):
-    def __init__(self, message: str = "Session Expired"):
-        super().__init__(message)
-        self.message = message
-
+    pass
 class UnauthorizedError(AppError):
-    def __init__(self, message: str = "Unauthorized"):
-        super().__init__(message)
-        self.message = message
-
+    pass
 class JSONParsingError(AppError):
-    def __init__(self, message: str = "JSON Parsing Error"):
-        super().__init__(message)
-        self.message = message
+    pass
 class InvalidSessionError(AppError):
-    def __init__(self, message: str = "Invalid Session"):
-        super().__init__(message)
-        self.message = message
+    pass
