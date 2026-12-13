@@ -15,7 +15,7 @@ import './index.css';
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 export default function App() {
-  const profile_id = "code_bar";
+  const profile_id = "code_bar_programmierwerkstatt";
   return (
     <BrowserRouter>
       <GlobalSessionHandler>
@@ -34,7 +34,7 @@ export default function App() {
             <Route path="/profile/:profile_id/stories/:story_id" element={<ChatInterface />} />
             <Route path="/profile/:profile_id/stories/:story_id/init" element={<StoryInitPage />} />
             <Route path="/discover" element={<DiscoverPage />} />
-            <Route path="*" element={<Navigate to="/profile/code_bar/" replace />} />
+            <Route path="*" element={<Navigate to="/profile/code_bar_programmierwerkstatt/" replace />} />
             
           </Route>
 
