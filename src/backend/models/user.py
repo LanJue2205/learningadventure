@@ -7,8 +7,8 @@ class User(Base):
     __tablename__ = "users"
 
     id = Column(Integer, primary_key=True)
-    matriculation_number = Column(String, unique=True, index=True, nullable=False)
-    username = Column(String, index=True)
+    matriculation_number = Column(String(7), unique=True, index=True, nullable=False)
+    username = Column(String(255), index=True)
     password = Column(String, nullable=False)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     language = Column(String, default = "en", nullable= False)
@@ -30,8 +30,7 @@ class User(Base):
 
 class UserSession(Base):
     __tablename__ = "user_sessions"
-
-    id = Column(String, primary_key=True)  # token
+    id = Column(String(255), primary_key=True)
     user_id = Column(Integer, ForeignKey("users.id"))
     created_at = Column(DateTime, server_default=func.now(), index=True)
     last_interaction = Column(DateTime, server_default=func.now(), onupdate=func.now())
