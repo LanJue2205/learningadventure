@@ -84,6 +84,7 @@ export default function ActiveProfileInterface() {
             setToast({ type: "error", message: "Failed to add all goals"});
         } 
     };
+
     const handleAddGoal = async (predefinedId) => {
         try {
             const data = await addonegoalAPI(profile_id, predefinedId);
@@ -91,7 +92,7 @@ export default function ActiveProfileInterface() {
             setToast({ type: "success", message: "Goal added!" });
         } catch (err) {
             console.error("Failed to add goal:", err);
-            setToast({ type: "error", message: "Failed to add all goals. One or more goals may already be added."});
+            setToast({ type: "error", message: "Failed to add goal." });
         }
     };
 

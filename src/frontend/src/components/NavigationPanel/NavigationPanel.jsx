@@ -278,7 +278,21 @@ export default function NavigationPanel({ setActiveView }) {
               Edit Active Goal
             </button>
 
+            <button className="icon-text-stretch-btn" 
+              onClick={() => handleCreateNewStory() }
+            >
+              <MapPlus  size={20} color="white" strokeWidth={2} />
+              Start a new Story
+            </button>
 
+            {selectedStory  && (            
+              <button className="icon-text-stretch-btn" 
+                onClick={() => handleRegenerateBackground() }
+              >
+                <RotateCcw size={20} color="white" strokeWidth={2} />
+                Regenerate the Background
+              </button>
+            )}
 {/* Active stories block  */}
             {selectedProfile && (
               <h3>Active Story</h3>
